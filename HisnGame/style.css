@@ -1,0 +1,11 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { overflow: hidden; background: #14283A; color: #fff; font-family: Tahoma, sans-serif; text-align: center; }
+canvas { display: block; }
+#hud { position: fixed; inset: auto 0 14px; font-size: 20px; text-shadow: 0 2px 3px #000; }
+#top { position: fixed; inset: 10px 0 auto; font-size: 22px; text-shadow: 0 2px 3px #000; }
+#cross { position: fixed; top: 50%; left: 50%; translate: -50% -50%; font-size: 26px; text-shadow: 0 0 3px #000; }
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 8px; overflow: auto; padding: 12px; background: #14283Ad9; }
+[hidden] { display: none !important; }
+h1 { color: #FFB627; font-size: 3rem; }
+button { font: inherit; border: 0; border-radius: 8px; padding: 6px 22px; background: #FFB627; color: #14283A; cursor: pointer; }
+#binds { display: grid; grid-template-columns: auto auto; gap: 4px 16px; align-items: center; }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سباق الشارع | أركاديا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← العودة للموقع</a>
+  <span class="brand">أركاديا</span>
+</header>
+
+<main>
+  <div class="box" id="box">
+    <canvas id="c" width="360" height="600"></canvas>
+
+    <div class="hud" id="hud" hidden>
+      <div><small>النقاط</small><b id="sc">0</b></div>
+      <div><small>السرعة</small><b id="sp">0</b> كم/س</div>
+    </div>
+
+    <section class="screen" id="startScr">
+      <h1>سباق الشارع</h1>
+      <div class="rank">
+        <b class="rk" id="rk"></b>
+        <div class="bar"><i id="fill"></i></div>
+        <small id="rpt"></small>
+      </div>
+      <p class="hint">اتحرك يمين وشمال وتفادى العربيات. كل ما تعدي قريب منها تاخد نقط زيادة.</p>
+      <p class="hint keys">الأسهم أو A / D · على الموبايل دوس على يمين أو شمال الشاشة</p>
+      <button id="playBtn">ابدأ السباق</button>
+      <p class="best">أعلى نتيجة: <b id="best">0</b></p>
+    </section>
+
+    <section class="screen" id="endScr" hidden>
+      <h1>اتخبطت!</h1>
+      <p class="big"><b id="fsc">0</b> نقطة</p>
+      <p class="gain" id="gain"></p>
+      <div class="rank">
+        <b class="rk" id="rk2"></b>
+        <div class="bar"><i id="fill2"></i></div>
+        <small id="rpt2"></small>
+      </div>
+      <p class="promo" id="promo"></p>
+      <button id="againBtn">العب تاني</button>
+      <a class="link" href="../index.html">← العودة للموقع</a>
+    </section>
+  </div>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

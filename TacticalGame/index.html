@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical FPS - Ranked Arena</title>
+    <link rel="stylesheet" href="styleG1.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="screen-content">
+                <h1>TACTICAL FPS</h1>
+                <div class="rank-display">
+                    <span class="rank-badge" id="start-rank-badge">BRONZE III</span>
+                    <div class="rp-bar">
+                        <div class="rp-fill" id="start-rp-fill"></div>
+                    </div>
+                    <span class="rp-text" id="start-rp-text">0 / 100 RP</span>
+                </div>
+                <p class="subtitle">1v5 Tactical Ranked Matches</p>
+                <button id="start-btn" class="btn-primary">PLAY RANKED MATCH</button>
+                <div class="controls-hint">
+                    <div class="control-row"><kbd>WASD</kbd><span>Move</span></div>
+                    <div class="control-row"><kbd>SPACE</kbd><span>Jump</span></div>
+                    <div class="control-row"><kbd>SHIFT</kbd><span>Sprint/Dash</span></div>
+                    <div class="control-row"><kbd>MOUSE</kbd><span>Aim (Click to Lock)</span></div>
+                    <div class="control-row"><kbd>L-CLICK</kbd><span>Shoot</span></div>
+                    <div class="control-row"><kbd>ESC</kbd><span>Pause/Unlock Mouse</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen">
+            <div class="screen-content">
+                <h2>PAUSED</h2>
+                <button id="resume-btn" class="btn-primary">RESUME</button>
+                <button id="quit-btn" class="btn-secondary">QUIT MATCH</button>
+            </div>
+        </div>
+
+        <!-- Match Summary Screen -->
+        <div id="summary-screen" class="screen">
+            <div class="screen-content">
+                <h2 id="match-result">VICTORY</h2>
+                <div class="rp-change" id="rp-change">+25 RP</div>
+                <div class="rank-display">
+                    <span class="rank-badge" id="summary-rank-badge">BRONZE III</span>
+                    <div class="rp-bar">
+                        <div class="rp-fill" id="summary-rp-fill"></div>
+                    </div>
+                    <span class="rp-text" id="summary-rp-text">25 / 100 RP</span>
+                </div>
+                <div class="match-stats" id="match-stats"></div>
+                <button id="next-match-btn" class="btn-primary">PLAY NEXT RANKED MATCH</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hud hidden">
+            <div class="crosshair">
+                <div class="crosshair-center"></div>
+                <div class="crosshair-gap"></div>
+                <div class="crosshair-top"></div>
+                <div class="crosshair-bottom"></div>
+                <div class="crosshair-left"></div>
+                <div class="crosshair-right"></div>
+            </div>
+            
+            <div class="hud-top">
+                <div class="rank-info">
+                    <span class="rank-badge hud-rank" id="hud-rank-badge">BRONZE III</span>
+                    <div class="rp-bar mini" id="hud-rp-bar">
+                        <div class="rp-fill" id="hud-rp-fill"></div>
+                    </div>
+                </div>
+                <div class="round-info" id="round-info">ROUND 1 / 5</div>
+                <div class="bots-info" id="bots-info">BOTS: 5 / 5</div>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="health-bar-container">
+                    <div class="health-label">HEALTH</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="health-fill"></div>
+                    </div>
+                    <span class="health-value" id="health-value">100</span>
+                </div>
+            </div>
+
+            <div class="hitmarker-container" id="hitmarker-container"></div>
+        </div>
+
+        <!-- Damage Flash -->
+        <div id="damage-flash" class="damage-flash"></div>
+    </div>
+
+    <!-- Three.js via CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
